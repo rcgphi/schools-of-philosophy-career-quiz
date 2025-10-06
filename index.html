@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philosophy Career Match Quiz</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      margin: 2em;
+      background: #f8f4ef;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+    }
+    .quiz-container {
+      max-width: 700px;
+      margin: auto;
+      background: #fff;
+      padding: 2em;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin-bottom: 1.5em;
+    }
+    .question h3 {
+      margin-bottom: 0.5em;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.3em;
+    }
+    button {
+      margin-top: 1em;
+      padding: 0.7em 1.2em;
+      font-size: 1em;
+      border: none;
+      background-color: #006e51;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 2em;
+      padding: 1.5em;
+      background-color: #e5f5ec;
+      border-left: 4px solid #006e51;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Which Ancient Philosophy Fits Your Life?</h1>
+    <form id="quiz-form">
+      <!-- Questions will go here -->
+    </form>
+    <button type="button" onclick="calculateResult()">See My Match</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What motivates your life decisions the most?",
+        answers: {
+          Platonism: "Understanding the ultimate nature of reality.",
+          Aristotelianism: "Fulfilling your social and intellectual potential.",
+          Stoicism: "Living in accordance with virtue and reason.",
+          Pyrrhonism: "Avoiding dogmatism and staying open-minded.",
+          Epicureanism: "Finding peace through modest pleasures and friendship."
+        }
+      },
+      {
+        question: "How do you feel about material success and status?",
+        answers: {
+          Epicureanism: "Distract from the real sources of happiness.",
+          Stoicism: "Indifferent—only virtue truly matters.",
+          Aristotelianism: "Can be virtuous if earned through excellence.",
+          Pyrrhonism: "Not something one can be certain about.",
+          Platonism: "Mere shadows of the eternal Good."
+        }
+      },
+      {
+        question: "What kind of work feels most meaningful to you?",
+        answers: {
+          Aristotelianism: "Excelling in a craft, science, or public role.",
+          Stoicism: "Serving humanity with wisdom and integrity.",
+          Epicureanism: "Simple, low-stress work that supports a tranquil life.",
+          Pyrrhonism: "Anything practical, so long as it avoids firm beliefs.",
+          Platonism: "Work that helps souls ascend toward truth."
+        }
+      },
+      {
+        question: "When faced with disagreement, you tend to...",
+        answers: {
+          Stoicism: "Respond with reason and equanimity.",
+          Pyrrhonism: "Withhold judgment and examine all sides.",
+          Aristotelianism: "Use logic to argue for the most balanced view.",
+          Platonism: "Seek clarity by returning to foundational truths.",
+          Epicureanism: "Avoid the conflict and focus on peace."
+        }
+      },
+      {
+        question: "What is the good life to you?",
+        answers: {
+          Epicureanism: "A life free from fear and pain, surrounded by friends.",
+          Stoicism: "A life of rational self-mastery aligned with nature.",
+          Aristotelianism: "A flourishing life that fulfills your unique potential.",
+          Platonism: "A contemplative life of truth and inner purity.",
+          Pyrrhonism: "A life untroubled by certainty or dogma."
+        }
+      }
+    ];
+
+    const scores = {
+      Platonism: 0,
+      Aristotelianism: 0,
+      Stoicism: 0,
+      Pyrrhonism: 0,
+      Epicureanism: 0
+    };
+
+    const form = document.getElementById("quiz-form");
+    questions.forEach((q, i) => {
+      const div = document.createElement("div");
+      div.className = "question";
+      const h3 = document.createElement("h3");
+      h3.textContent = `Q${i + 1}. ${q.question}`;
+      div.appendChild(h3);
+      for (const [school, text] of Object.entries(q.answers)) {
+        const id = `q${i}-${school}`;
+        div.innerHTML += `
+          <label><input type="radio" name="q${i}" value="${school}" required> ${text}</label>
+        `;
+      }
+      form.appendChild(div);
+    });
+
+    function calculateResult() {
+      const resultDiv = document.getElementById("result");
+      const formData = new FormData(form);
+      const localScores = { ...scores };
+      for (let [_, value] of formData.entries()) {
+        localScores[value]++;
+      }
+      const topSchool = Object.entries(localScores).sort((a, b) => b[1] - a[1])[0][0];
+
+      const descriptions = {
+        Platonism: {
+          desc: "You’re drawn to truth, contemplation, and the eternal Forms.",
+          jobs: "Mystic, Theologian, Visionary Educator, Poet"
+        },
+        Aristotelianism: {
+          desc: "You seek balanced flourishing—ethically, socially, and intellectually.",
+          jobs: "Public Servant, Teacher, Writer, Artisan"
+        },
+        Stoicism: {
+          desc: "You value inner freedom, duty, and the rational life.",
+          jobs: "Counselor, Physician, Politician, Mentor"
+        },
+        Pyrrhonism: {
+          desc: "You’re comfortable with ambiguity and adept at withholding judgment.",
+          jobs: "Engineer, Mechanic, Tradesperson, Consultant"
+        },
+        Epicureanism: {
+          desc: "You desire calm, simplicity, and joyful friendship over ambition.",
+          jobs: "Gardener, Chef, Caretaker, Handcrafter"
+        }
+      };
+
+      const output = descriptions[topSchool];
+      resultDiv.innerHTML = `
+        <h2>${topSchool}</h2>
+        <p><strong>Lifestyle Description:</strong> ${output.desc}</p>
+        <p><strong>Ideal Career Paths:</strong> ${output.jobs}</p>
+      `;
+    }
+  </script>
+</body>
+</html>
